@@ -1,6 +1,6 @@
 /**
  * Payment Service — Razorpay pay-at-delivery (via backend)
- * Handles: Prepaid (no-op), COD OTP, Payment Link, UPI QR
+ * Handles: Razorpay Payment Link and UPI QR
  */
 
 import { ApiService } from "./api";
@@ -30,34 +30,6 @@ export interface QRCodeResult {
 export interface PaymentStatusResult {
   paymentStatus: string;
   paid: boolean;
-}
-
-/** Request a COD OTP to be sent to the customer for this order */
-export async function sendCodOtp(
-  orderId: string,
-  method: "app" | "whatsapp" = "app",
-): Promise<{ expiresAt: string }> {
-  const res = await ApiService.post<PaymentApiResponse<{ expiresAt: string }>>(
-    `/delivery-partners/orders/${orderId}/send-cod-otp`,
-    { method },
-  );
-  if (!res.success) throw new Error(res.message || "Failed to send OTP");
-  return res.data;
-}
-
-/** Submit the OTP the customer tells the driver */
-export async function verifyCodOtp(
-  orderId: string,
-  otp: string,
-): Promise<{ paymentStatus: string }> {
-  const res = await ApiService.post<
-    PaymentApiResponse<{ paymentStatus: string }>
-  >(
-    `/delivery-partners/orders/${orderId}/verify-cod-otp`,
-    { otp },
-  );
-  if (!res.success) throw new Error(res.message || "Invalid OTP");
-  return res.data;
 }
 
 /** Generate a Razorpay Payment Link for pay-at-delivery */
@@ -116,8 +88,6 @@ export async function markAdminQrPaid(
 
 /** Namespace object for convenience imports: import { paymentService } from ... */
 export const paymentService = {
-  sendCodOtp,
-  verifyCodOtp,
   generatePaymentLink,
   generatePaymentQR,
   checkPaymentStatus,

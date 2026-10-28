@@ -803,6 +803,7 @@ export const ApiService = {
     metadata?: {
       currentLocation?: { latitude: number; longitude: number };
       proofPhotoUrl?: string;
+      cashCollected?: boolean;
     },
   ): Promise<ApiResponse<void>> {
     try {
