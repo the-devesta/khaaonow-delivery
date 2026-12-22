@@ -4,7 +4,8 @@ import { BACKGROUND_LOCATION_TASK } from "@/tasks/backgroundLocationTask";
 import Constants from "expo-constants";
 import * as Location from "expo-location";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, AppState, AppStateStatus } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { AppState, AppStateStatus } from "react-native";
 
 interface LocationTrackingOptions {
   updateInterval?: number; // in milliseconds

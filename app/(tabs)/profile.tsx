@@ -19,7 +19,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Image, Linking, RefreshControl, ScrollView, Switch, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { Image, Linking, RefreshControl, ScrollView, Switch, Text, View } from "react-native";
 
 const SUPPORT_PHONE = "+919875054898";
 const SUPPORT_WHATSAPP = "919875054898";
@@ -147,7 +148,7 @@ export default function ProfileScreen() {
               />
             ) : (
               <View className="w-16 h-16 rounded-full bg-brand items-center justify-center">
-                <Text className="text-xl font-extrabold text-ink">{initials(p?.name)}</Text>
+                <Text className="text-xl font-extrabold text-white">{initials(p?.name)}</Text>
               </View>
             )}
             <View className="flex-1 gap-1">

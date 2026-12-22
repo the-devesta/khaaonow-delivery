@@ -10,7 +10,8 @@ import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, ActionSheetIOS, Alert, Image, Platform, Pressable, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { ActivityIndicator, ActionSheetIOS, Image, Platform, Pressable, Text, View } from "react-native";
 
 export default function DocTile({
   label,

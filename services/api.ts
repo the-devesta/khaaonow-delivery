@@ -22,6 +22,22 @@ const getApiUrl = () => {
 };
 
 export const API_BASE_URL = getApiUrl();
+
+export type RiderSalary = {
+  month: string;
+  salary: number;
+  tripValue: number;
+  incentive: number;
+  earned: number;
+  taken: number;
+  balance: number;
+  trips: number;
+  km: number;
+  dueNow: number;
+  cycle: string;
+  target: { needed: number; remaining: number; perDayNeeded: number; daysLeft: number };
+  payments: { id: string; amount: number; method: string; paidAt: string; note: string }[];
+};
 const TOKEN_KEY = "delivery_partner_token";
 const AUTH_SESSION_KEYS = [
   "isAuthenticated",
@@ -953,10 +969,11 @@ export const ApiService = {
 
   async getPayoutLedger(
     period: DeliveryPayoutPeriod = "week",
+    range?: { from: string; to: string },
   ): Promise<ApiResponse<DeliveryPayoutLedger>> {
     try {
       const response = await apiClient.get<ApiResponse<DeliveryPayoutLedger>>(
-        `/delivery-partners/payouts/ledger?period=${period}`,
+        `/delivery-partners/payouts/ledger?period=${period}${range ? `&from=${range.from}&to=${range.to}&limit=50` : ""}`,
       );
       return response;
     } catch (error: any) {
@@ -991,6 +1008,15 @@ export const ApiService = {
           orders: [],
         },
       };
+    }
+  },
+
+  /** A salaried rider's month; data is null for riders paid per order. */
+  async getSalary(month: string): Promise<ApiResponse<RiderSalary | null>> {
+    try {
+      return await apiClient.get<ApiResponse<RiderSalary | null>>(`/delivery-partners/salary?month=${month}`);
+    } catch (error: any) {
+      return { success: false, message: getApiErrorMessage(error, "Failed to load salary"), data: null };
     }
   },
 

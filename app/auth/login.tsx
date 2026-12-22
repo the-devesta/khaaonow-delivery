@@ -46,9 +46,9 @@ export default function LoginScreen() {
         </View>
 
         <View className="items-center px-6 pt-10 pb-8 gap-3">
-          <Image source={require("@/assets/images/DeliveryKhaaoNow.png")} style={{ width: 84, height: 84, borderRadius: 22 }} />
-          <Text className="text-3xl font-extrabold text-ink text-center">{t("login.title")}</Text>
-          <Text className="text-base text-ink-soft text-center">{t("login.subtitle")}</Text>
+          <Image source={require("@/assets/images/rider-icon.png")} style={{ width: 84, height: 84, borderRadius: 22 }} />
+          <Text className="text-3xl font-extrabold text-white text-center">{t("login.title")}</Text>
+          <Text className="text-base text-white text-center">{t("login.subtitle")}</Text>
         </View>
 
         <View style={{ paddingBottom: insets.bottom + 16 }} className="flex-1 bg-canvas rounded-t-[32px] px-5 pt-7 gap-4">

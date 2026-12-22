@@ -53,6 +53,7 @@ export function Screen({
   contentStyle?: ViewStyle;
 }) {
   const insets = useSafeAreaInsets();
+  const [small, setSmall] = React.useState(false);
   const body = (
     <View style={[{ padding: 16, gap: 12 }, contentStyle]}>{children}</View>
   );
@@ -60,30 +61,16 @@ export function Screen({
     <View style={{ flex: 1, backgroundColor: color.canvas }}>
       {(title || back) && (
         <View
-          style={{ paddingTop: insets.top + 6 }}
-          className="bg-surface border-b border-line px-2 pb-2.5"
-        >
-          <View className="flex-row items-center min-h-[44px]">
+          style={{ paddingTop: insets.top + 6, backgroundColor: color.canvas, borderBottomWidth: 1, borderBottomColor: small ? color.line : "transparent" }}
+          className="px-4 pb-2">
+          <View className="flex-row items-center min-h-[44px] gap-2">
             {back ? (
-              <IconButton
-                icon="chevron-back"
-                label="Back"
-                onPress={
-                  typeof back === "function" ? back : () => router.back()
-                }
-              />
-            ) : (
-              <View className="w-2" />
-            )}
-            <View className="flex-1 px-1">
-              {title ? (
+              <IconButton icon="arrow-back" label="Back" tone="card" onPress={typeof back === "function" ? back : () => router.back()} />
+            ) : null}
+            <View className="flex-1">
+              {small && title ? (
                 <Text numberOfLines={1} className="text-lg font-bold text-ink">
                   {title}
-                </Text>
-              ) : null}
-              {subtitle ? (
-                <Text numberOfLines={1} className="text-xs text-muted">
-                  {subtitle}
                 </Text>
               ) : null}
             </View>
@@ -94,6 +81,8 @@ export function Screen({
       {scroll ? (
         <ScrollView
           style={{ flex: 1 }}
+          scrollEventThrottle={16}
+          onScroll={(e) => setSmall(e.nativeEvent.contentOffset.y > 56)}
           contentContainerStyle={{
             paddingBottom: footer ? 16 : insets.bottom + 24,
           }}
@@ -101,12 +90,25 @@ export function Screen({
           refreshControl={refreshControl}
           showsVerticalScrollIndicator={false}
         >
+          {title ? <BigTitle title={title} hint={subtitle} /> : null}
           {body}
         </ScrollView>
       ) : (
-        <View style={{ flex: 1 }}>{body}</View>
+        <View style={{ flex: 1 }}>
+          {title ? <BigTitle title={title} hint={subtitle} /> : null}
+          {body}
+        </View>
       )}
       {footer}
+    </View>
+  );
+}
+
+function BigTitle({ title, hint }: { title: string; hint?: string }) {
+  return (
+    <View className="px-4 pt-1">
+      <Text className="text-3xl font-extrabold text-ink">{title}</Text>
+      {hint ? <Text className="text-base text-muted">{hint}</Text> : null}
     </View>
   );
 }
@@ -133,37 +135,36 @@ export function TabScreen({
   refreshControl?: React.ReactElement<any>;
 }) {
   const insets = useSafeAreaInsets();
-  const [scrolled, setScrolled] = React.useState(false);
+  const [small, setSmall] = React.useState(false);
   return (
     <View style={{ flex: 1, backgroundColor: color.canvas }}>
-      <View
-        style={{
-          paddingTop: insets.top + 8,
-          backgroundColor: color.canvas,
-          borderBottomWidth: 1,
-          borderBottomColor: scrolled ? color.line : "transparent",
-        }}
-        className="px-4 pb-3 flex-row items-center"
-      >
-        <View className="flex-1">
-          {kicker ? <Text className="text-sm text-muted">{kicker}</Text> : null}
-          <Text numberOfLines={1} className="text-2xl font-extrabold text-ink">
+      {/* Opaque strip so nothing scrolls under the status bar. */}
+      <View style={{ height: insets.top, backgroundColor: color.canvas }} />
+      {small ? (
+        <View style={{ borderBottomWidth: 1, borderColor: color.line }} className="px-4 min-h-[48px] flex-row items-center">
+          <Text numberOfLines={1} className="flex-1 text-lg font-bold text-ink">
             {title}
           </Text>
+          {right}
         </View>
-        {right}
-      </View>
+      ) : null}
       <ScrollView
         style={{ flex: 1 }}
         showsVerticalScrollIndicator={false}
         refreshControl={refreshControl}
-        scrollEventThrottle={32}
-        onScroll={(e) => {
-          const next = e.nativeEvent.contentOffset.y > 4;
-          if (next !== scrolled) setScrolled(next);
-        }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: insets.bottom + 110, gap: 12 }}
+        scrollEventThrottle={16}
+        onScroll={(e) => setSmall(e.nativeEvent.contentOffset.y > 70)}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 110, gap: 12 }}
       >
+        <View className="flex-row items-center">
+          <View className="flex-1">
+            {kicker ? <Text className="text-base text-muted">{kicker}</Text> : null}
+            <Text numberOfLines={2} className="text-3xl font-extrabold text-ink">
+              {title}
+            </Text>
+          </View>
+          {right}
+        </View>
         {children}
       </ScrollView>
     </View>
@@ -191,7 +192,7 @@ const BUTTON_STYLES: Record<
   ButtonVariant,
   { box: string; text: string; spinner: string }
 > = {
-  primary: { box: "bg-brand", text: "text-ink", spinner: color.ink },
+  primary: { box: "bg-brand", text: "text-white", spinner: "#fff" },
   dark: { box: "bg-ink", text: "text-white", spinner: "#fff" },
   outline: {
     box: "bg-surface border border-line",
@@ -257,7 +258,6 @@ export function Button({
                 name={icon}
                 size={size === "lg" ? 20 : 18}
                 color={
-                  variant === "primary" ||
                   variant === "outline" ||
                   variant === "ghost"
                     ? color.ink
@@ -287,14 +287,16 @@ export function IconButton({
   icon: IconName;
   label: string;
   onPress?: () => void;
-  tone?: "plain" | "soft" | "brand";
+  tone?: "plain" | "soft" | "brand" | "card";
 }) {
   const bg =
     tone === "brand"
       ? color.brand
       : tone === "soft"
         ? color.canvas
-        : "transparent";
+        : tone === "card"
+          ? color.surface
+          : "transparent";
   return (
     <Pressable
       accessibilityRole="button"
@@ -311,7 +313,7 @@ export function IconButton({
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <Ionicons name={icon} size={22} color={color.ink} />
+      <Ionicons name={icon} size={22} color={tone === "brand" ? "#fff" : color.ink} />
     </Pressable>
   );
 }
@@ -645,6 +647,20 @@ export function Segmented<T extends string>({
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+/** What the customer asked for. Loud on purpose, so it is never missed. */
+export function NoteBox({ label, text }: { label: string; text?: string }) {
+  if (!text) return null;
+  return (
+    <View style={{ backgroundColor: "#FDF1D8", borderLeftWidth: 5, borderColor: color.gold }} className="rounded-2xl px-3.5 py-3 flex-row gap-2.5">
+      <Ionicons name="chatbubble-ellipses" size={20} color="#9A5B00" />
+      <View className="flex-1">
+        <Text className="text-xs font-bold uppercase" style={{ color: "#9A5B00" }}>{label}</Text>
+        <Text className="text-base font-bold text-ink">{text}</Text>
+      </View>
     </View>
   );
 }

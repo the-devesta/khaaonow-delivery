@@ -131,7 +131,10 @@ export function transformApiOrder(raw: any) {
       raw.items?.map((item: any) => ({
         name: item.food?.name || item.name || "Item",
         quantity: item.quantity,
+        // Chosen size / add-ons and any cooking request.
+        details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),
       })) || [],
+    deliveryNote: String(raw.deliveryNote || "").trim(),
     createdAt: new Date(raw.createdAt),
     estimatedTime: (() => {
       const raw2 = raw.deliveryInfo?.durationMinutes;

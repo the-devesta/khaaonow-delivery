@@ -219,7 +219,7 @@ export default function AppStatusGate({ children }: { children: ReactNode }) {
     <View style={{ flex: 1, backgroundColor: color.canvas }} className="items-center justify-center px-6">
       <View className="w-full max-w-[380px] items-center gap-3">
         <View className="w-20 h-20 rounded-full bg-brand items-center justify-center mb-2">
-          <Ionicons name={updating ? "rocket-outline" : "construct-outline"} size={36} color={color.ink} />
+          <Ionicons name={updating ? "rocket-outline" : "construct-outline"} size={36} color="#fff" />
         </View>
         <Text className="text-2xl font-extrabold text-ink text-center">
           {updating ? t("gate.updateTitle") : t("gate.maintenanceTitle")}

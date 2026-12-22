@@ -83,7 +83,7 @@ export default function AnimatedBottomDock({
                 justifyContent: "center",
                 backgroundColor: focused ? color.brand : "transparent",
               }}>
-              <Ionicons name={focused ? meta.iconActive : meta.icon} size={22} color={focused ? color.ink : color.muted} />
+              <Ionicons name={focused ? meta.iconActive : meta.icon} size={22} color={focused ? "#fff" : color.muted} />
               {badge ? (
                 <View
                   style={{ position: "absolute", top: -4, right: 6, backgroundColor: color.danger }}

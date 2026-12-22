@@ -10,7 +10,8 @@ import { useAuthStore } from "@/store/auth";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { Text, View } from "react-native";
 
 type DocField = "aadhaarPhoto" | "panPhoto" | "drivingLicensePhoto" | "rcPhoto" | "profilePhoto";
 

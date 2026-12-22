@@ -21,10 +21,10 @@ const plugins = [
   [
     "expo-splash-screen",
     {
-      image: "./assets/images/DeliveryKhaaoNow.png",
+      image: "./assets/images/rider-splash.png",
       imageWidth: 260,
       resizeMode: "contain",
-      backgroundColor: "#FFD230",
+      backgroundColor: "#F9F8F4",
     },
   ],
   "expo-font",
@@ -33,7 +33,7 @@ const plugins = [
     "expo-location",
     {
       locationAlwaysAndWhenInUsePermission:
-        "Allow KhaaoNow Delivery to use your location in the background so nearby orders can find you even when the app isn't open.",
+        "Allow KhaaoNow to use your location in the background so nearby orders can find you even when the app isn't open.",
       isAndroidBackgroundLocationEnabled: true,
       isAndroidForegroundServiceEnabled: true,
     },
@@ -41,8 +41,8 @@ const plugins = [
   [
     "expo-notifications",
     {
-      icon: "./assets/images/DeliveryKhaaoNow.png",
-      color: "#FFD230",
+      icon: "./assets/images/rider-icon.png",
+      color: "#C8431A",
     },
   ],
   "expo-secure-store",
@@ -74,13 +74,13 @@ const plugins = [
 
 module.exports = {
   expo: {
-    name: "KhaaoNow Delivery",
+    name: "Rider",
     slug: "khaaonow-delivery",
     version: "1.0.15",
     orientation: "portrait",
-    icon: "./assets/images/DeliveryKhaaoNow.png",
+    icon: "./assets/images/rider-icon.png",
     scheme: "khaaonowdelivery",
-    userInterfaceStyle: "automatic",
+    userInterfaceStyle: "light",
     newArchEnabled: true,
     autolinking: {
       // @expo/ui excluded here previously, but expo-router's own internals
@@ -121,18 +121,18 @@ module.exports = {
         GMSApiKey: GOOGLE_MAPS_IOS_API_KEY,
         LSApplicationQueriesSchemes: ["comgooglemaps"],
         NSLocationWhenInUseUsageDescription:
-          "Allow KhaaoNow Delivery to use your location to navigate to pickup and drop-off points.",
+          "Allow KhaaoNow to use your location to navigate to pickup and drop-off points.",
         NSLocationAlwaysAndWhenInUseUsageDescription:
-          "Allow KhaaoNow Delivery to use your location in the background so nearby orders can find you even when the app isn't open.",
+          "Allow KhaaoNow to use your location in the background so nearby orders can find you even when the app isn't open.",
         NSLocationAlwaysUsageDescription:
-          "Allow KhaaoNow Delivery to use your location in the background so nearby orders can find you even when the app isn't open.",
+          "Allow KhaaoNow to use your location in the background so nearby orders can find you even when the app isn't open.",
         UIBackgroundModes: ["location"],
         NSCameraUsageDescription:
-          "Allow KhaaoNow Delivery to access your camera to upload delivery photos.",
+          "Allow KhaaoNow to access your camera to upload delivery photos.",
         NSPhotoLibraryUsageDescription:
-          "Allow KhaaoNow Delivery to access your photos to upload delivery photos.",
+          "Allow KhaaoNow to access your photos to upload delivery photos.",
         NSMicrophoneUsageDescription:
-          "Allow KhaaoNow Delivery to access your microphone.",
+          "Allow KhaaoNow to access your microphone.",
       },
     },
     android: {
@@ -147,8 +147,8 @@ module.exports = {
       googleServicesFile:
         process.env.ANDROID_GOOGLE_SERVICES_JSON || "./google-services.json",
       adaptiveIcon: {
-        backgroundColor: "#FFD230",
-        foregroundImage: "./assets/images/DeliveryKhaaoNow.png",
+        backgroundColor: "#C8431A",
+        foregroundImage: "./assets/images/rider-adaptive.png",
       },
       edgeToEdgeEnabled: true,
       intentFilters: [
@@ -168,7 +168,7 @@ module.exports = {
     },
     web: {
       output: "static",
-      favicon: "./assets/images/DeliveryKhaaoNow.png",
+      favicon: "./assets/images/rider-icon.png",
     },
     plugins: plugins,
     experiments: {

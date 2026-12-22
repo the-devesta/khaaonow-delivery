@@ -1,11 +1,13 @@
+import { PERMISSIONS_SEEN } from "@/app/permissions";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import AnimatedBottomDock from "@/components/AnimatedBottomDock";
 import { DockProvider, useDock } from "@/context/DockContext";
 import "@/global.css";
 import { socketService } from "@/services/socket";
 import { useOrderStore } from "@/store/orders";
 import * as Notifications from "expo-notifications";
-import { router, Tabs } from "expo-router";
-import { useEffect, useRef } from "react";
+import { Redirect, router, Tabs } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -63,6 +65,13 @@ function TabsContent() {
 }
 
 export default function TabLayout() {
+  // New riders see why we need location and notifications before Home asks.
+  const [seen, setSeen] = useState<boolean | null>(null);
+  useEffect(() => {
+    void AsyncStorage.getItem(PERMISSIONS_SEEN).then((value) => setSeen(Boolean(value)));
+  }, []);
+  if (seen === null) return null;
+  if (!seen) return <Redirect href="/permissions" />;
   return (
     <DockProvider>
       <TabsContent />

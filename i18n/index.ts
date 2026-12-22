@@ -76,7 +76,7 @@ const resources = {
         pushNotifications: "Push Notifications",
         notificationsOff: "Notifications Off",
         notificationsOffMessage:
-          "You can keep using KhaaoNow Delivery without push notifications. To enable them later, allow notifications in Settings.",
+          "You can keep using KhaaoNow Rider without push notifications. To enable them later, allow notifications in Settings.",
         about: "About",
         terms: "Terms & Conditions",
         privacy: "Privacy Policy",
@@ -401,7 +401,7 @@ const resources = {
         pushNotifications: "पुश नोटिफिकेशन",
         notificationsOff: "नोटिफिकेशन बंद",
         notificationsOffMessage:
-          "आप KhaaoNow Delivery बिना पुश नोटिफिकेशन के भी इस्तेमाल कर सकते हैं। बाद में चालू करने के लिए सेटिंग्स में अनुमति दें।",
+          "आप KhaaoNow Rider बिना पुश नोटिफिकेशन के भी इस्तेमाल कर सकते हैं। बाद में चालू करने के लिए सेटिंग्स में अनुमति दें।",
         about: "ऐप के बारे में",
         terms: "नियम और शर्तें",
         privacy: "प्राइवेसी पॉलिसी",
@@ -726,7 +726,7 @@ const resources = {
         pushNotifications: "પુશ સૂચનાઓ",
         notificationsOff: "સૂચનાઓ બંધ",
         notificationsOffMessage:
-          "તમે KhaaoNow Delivery પુશ સૂચનાઓ વગર પણ વાપરી શકો છો. પછીથી ચાલુ કરવા માટે સેટિંગ્સમાં મંજૂરી આપો.",
+          "તમે KhaaoNow Rider પુશ સૂચનાઓ વગર પણ વાપરી શકો છો. પછીથી ચાલુ કરવા માટે સેટિંગ્સમાં મંજૂરી આપો.",
         about: "વિશે",
         terms: "નિયમો અને શરતો",
         privacy: "ગોપનીયતા નીતિ",

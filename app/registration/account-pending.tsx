@@ -10,7 +10,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, BackHandler, ScrollView, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { BackHandler, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { signupEdit } from "@/utils/signupEdit";
 
@@ -63,7 +64,7 @@ export default function AccountPending() {
       contentContainerStyle={{ paddingTop: insets.top + 32, paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 14 }}>
       <View className="items-center gap-3 px-4">
         <View className="w-24 h-24 rounded-full bg-brand items-center justify-center">
-          <Ionicons name="hourglass-outline" size={44} color={color.ink} />
+          <Ionicons name="hourglass-outline" size={44} color="#fff" />
         </View>
         <Text className="text-2xl font-extrabold text-ink text-center">{t("pending.title")}</Text>
         <Text className="text-base text-ink-soft text-center">

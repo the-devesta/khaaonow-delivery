@@ -107,7 +107,8 @@ export interface Order {
   estimatedTime: string;
   earnings: number;
   totalAmount?: number;
-  items: { name: string; quantity: number }[];
+  items: { name: string; quantity: number; details?: string }[];
+  deliveryNote?: string;
   paymentType: "cash" | "online";
   paymentStatus?: "pending" | "completed" | "paid" | "failed";
   status: OrderStatus;
@@ -280,8 +281,10 @@ function transformSocketOrder(order: any): Order {
     })(),
     earnings,
     totalAmount: order.totalAmount,
+    deliveryNote: order.deliveryNote || "",
     items:
       order.items?.map((item: any) => ({
+        details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),
         name: item.food?.name || item.name,
         quantity: item.quantity,
       })) || [],
@@ -1218,8 +1221,10 @@ export const useOrderStore = create<OrderState>()(
                 order.deliveryEarnings ??
                 0,
               totalAmount: order.totalAmount,
+              deliveryNote: order.deliveryNote || "",
               items:
                 order.items?.map((item: any) => ({
+                  details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),
                   name: item.food?.name || item.name || "Item",
                   quantity: item.quantity,
                 })) || [],

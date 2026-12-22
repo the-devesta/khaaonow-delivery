@@ -5,7 +5,7 @@
  *   3. Order requests still waiting
  *   4. Today's earnings and deliveries
  */
-import { Banner, Button, Card, Pill, SectionTitle, TabScreen, rupees } from "@/components/kit";
+import { Banner, Button, Card, NoteBox, Pill, SectionTitle, TabScreen, rupees } from "@/components/kit";
 import { LanguageSwitchButton } from "@/components/LanguageSwitchButton";
 import LocationTrackingBanner from "@/components/LocationTrackingBanner";
 import MissedOrderCard from "@/components/orders/MissedOrderCard";
@@ -23,7 +23,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StatusBar, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StatusBar, Text, View } from "react-native";
 
 interface DashboardData {
   earnings: { today: number; week: number; month: number };
@@ -206,43 +207,37 @@ export default function HomeScreen() {
           <Banner tone="success" icon="checkmark-circle" title={t("home.deliveredTitle")} body={t("home.deliveredBody")} />
         ) : null}
 
-        {/* Duty */}
-        {isOnline ? (
-          <Card>
-            <View className="flex-row items-center gap-3">
-              <View className="w-12 h-12 rounded-full bg-success-soft items-center justify-center">
-                <View className="w-4 h-4 rounded-full bg-success" />
-              </View>
-              <View className="flex-1">
-                <Text className="text-lg font-extrabold text-ink">{t("home.onlineTitle")}</Text>
-                <Text className="text-sm text-muted">
-                  {myOrders.length ? t("home.onlineBusy") : t("home.onlineWaiting")}
-                </Text>
-              </View>
-              <Pressable
-                onPress={toggleDuty}
-                disabled={toggling}
-                accessibilityRole="button"
-                className="px-4 py-2.5 rounded-full border border-line bg-surface">
+        {/* Duty: one big switch, green when on. */}
+        <Pressable
+          onPress={toggleDuty}
+          disabled={toggling}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: isOnline, busy: toggling }}
+          accessibilityLabel={isOnline ? t("home.goOffline") : t("home.goOnline")}>
+          <View
+            style={{ backgroundColor: isOnline ? color.success : color.ink, minHeight: 84 }}
+            className="rounded-3xl px-4 py-3 flex-row items-center gap-3">
+            <View className="flex-1">
+              <Text className="text-xl font-extrabold text-white">{isOnline ? t("home.onlineTitle") : t("home.offlineTitle")}</Text>
+              <Text className="text-sm text-white">
+                {isOnline ? (myOrders.length ? t("home.onlineBusy") : t("home.onlineWaiting")) : t("home.offlineBody")}
+              </Text>
+            </View>
+            <View
+              style={{ width: 68, height: 40, borderRadius: 20, padding: 4, backgroundColor: "rgba(255,255,255,0.3)", alignItems: isOnline ? "flex-end" : "flex-start" }}>
+              <View className="w-8 h-8 rounded-full bg-white items-center justify-center">
                 {toggling ? (
                   <ActivityIndicator size="small" color={color.ink} />
                 ) : (
-                  <Text className="text-sm font-bold text-ink">{t("home.goOffline")}</Text>
+                  <Ionicons name="power" size={18} color={isOnline ? color.success : color.muted} />
                 )}
-              </Pressable>
+              </View>
             </View>
-          </Card>
-        ) : (
-          <Card>
-            <View className="items-center gap-1 pb-3">
-              <Text className="text-lg font-extrabold text-ink">{t("home.offlineTitle")}</Text>
-              <Text className="text-sm text-muted text-center">{t("home.offlineBody")}</Text>
-            </View>
-            <Button title={t("home.goOnline")} icon="power" loading={toggling} onPress={toggleDuty} />
-          </Card>
-        )}
+          </View>
+        </Pressable>
 
         <LocationTrackingBanner
+          className=""
           isOnline={isOnline}
           isTracking={locationTracking.isTracking}
           permissionStatus={locationTracking.permissionStatus}
@@ -277,6 +272,11 @@ export default function HomeScreen() {
                     <Text className="flex-1 text-sm text-ink-soft" numberOfLines={1}>
                       {order.customerAddress}
                     </Text>
+                  </View>
+                ) : null}
+                {order.deliveryNote ? (
+                  <View className="mt-3">
+                    <NoteBox label={t("v2.note")} text={order.deliveryNote} />
                   </View>
                 ) : null}
                 <View className="mt-3">

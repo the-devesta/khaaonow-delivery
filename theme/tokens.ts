@@ -1,29 +1,30 @@
 /**
  * KhaaoNow Delivery design tokens — the single source for colours, radius
  * and spacing. Mirrored into tailwind.config.js so `className` and inline
- * styles use the same values. Brand is the app-icon yellow; primary actions
- * are yellow with dark ink text (high contrast outdoors in sunlight).
+ * styles use the same values. Brand is the logo red; primary actions
+ * are red with white text (high contrast outdoors in sunlight).
  */
 export const color = {
-  brand: "#FFD233",
-  brandDark: "#E6B800",
-  brandSoft: "#FFF6CC",
-  ink: "#111827",
-  inkSoft: "#374151",
-  muted: "#6B7280",
-  faint: "#9CA3AF",
-  line: "#E5E7EB",
-  canvas: "#F6F6F3",
+  brand: "#C8431A",
+  brandDark: "#9F3413",
+  brandSoft: "#FBE6DE",
+  gold: "#F2B33D",
+  ink: "#17120E",
+  inkSoft: "#40362F",
+  muted: "#6E6259",
+  faint: "#A89C92",
+  line: "#EDE6DC",
+  canvas: "#FBF7F1",
   surface: "#FFFFFF",
-  success: "#16A34A",
-  successSoft: "#DCFCE7",
-  danger: "#DC2626",
-  dangerSoft: "#FEE2E2",
-  warning: "#D97706",
-  warningSoft: "#FEF3C7",
+  success: "#2B7A39",
+  successSoft: "#E3F2E5",
+  danger: "#B3261E",
+  dangerSoft: "#FCE4E2",
+  warning: "#9A5B00",
+  warningSoft: "#FDF1D8",
   info: "#2563EB",
   infoSoft: "#DBEAFE",
-  overlay: "rgba(17,24,39,0.45)",
+  overlay: "rgba(20,12,8,0.55)",
 } as const;
 
 export const radius = { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 } as const;

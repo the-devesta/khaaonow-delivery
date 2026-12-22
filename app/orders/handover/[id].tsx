@@ -1,6 +1,6 @@
 /** Collect payment if needed, then hand the order to the customer. */
 import UPIQRCodeView from "@/components/delivery/UPIQRCodeView";
-import { Banner, BottomBar, Button, Choice, rupees, Screen } from "@/components/kit";
+import { Banner, BottomBar, Button, Choice, rupees, Screen, NoteBox } from "@/components/kit";
 import { ApiService } from "@/services/api";
 import { useOrderStore } from "@/store/orders";
 import { color } from "@/theme/tokens";
@@ -10,7 +10,8 @@ import * as ExpoLocation from "expo-location";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Text, View } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { ActivityIndicator, Text, View } from "react-native";
 
 type Stage = "method" | "qr" | "confirm";
 
@@ -123,6 +124,7 @@ export default function HandoverScreen() {
           />
         </BottomBar>
       ) : undefined}>
+      <NoteBox label={t("v2.note")} text={order.deliveryNote} />
       {stage === "method" && (
         <>
           <View className="bg-brand-soft rounded-3xl p-5 items-center">

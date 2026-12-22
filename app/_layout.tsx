@@ -1,7 +1,5 @@
-import { useColorScheme } from "@/hooks/use-color-scheme";
 import { PortalHost } from "@rn-primitives/portal";
 import {
-  DarkTheme,
   DefaultTheme,
   Stack,
   ThemeProvider,
@@ -12,6 +10,7 @@ import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import "react-native-reanimated";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import AppStatusGate from "@/components/AppStatusGate";
+import { SheetAlertHost } from "@/components/SheetAlert";
 import { loadSavedLanguage } from "@/i18n";
 import "../global.css";
 // Registers the TaskManager task at module load time so the OS can invoke it
@@ -25,7 +24,6 @@ import { useAuthStore } from "@/store/auth";
 import { useOrderStore } from "@/store/orders";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const partnerId = useAuthStore((state) => state.partner?.id);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const authToken = useAuthStore((state) => state.token);
@@ -55,7 +53,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <BottomSheetModalProvider>
           <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+            value={DefaultTheme}
           >
             <AppStatusGate>
               <Stack screenOptions={{ headerShown: false }}>
@@ -70,7 +68,8 @@ export default function RootLayout() {
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               </Stack>
             </AppStatusGate>
-            <StatusBar style="auto" />
+            <SheetAlertHost />
+            <StatusBar style="dark" />
             <PortalHost />
           </ThemeProvider>
         </BottomSheetModalProvider>

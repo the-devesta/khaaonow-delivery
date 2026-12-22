@@ -19,6 +19,28 @@ if (!fs.existsSync(buildScriptPath)) {
   process.exit(0);
 }
 
+// Xcode 27 will not turn `x ? nil : setter` into a C function pointer; spell out both calls.
+const runtimePath = path.join(
+  root,
+  "node_modules/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Runtime/JavaScriptRuntime.swift"
+);
+if (fs.existsSync(runtimePath)) {
+  const source = fs.readFileSync(runtimePath, "utf8");
+  const broken = `    let callbacks = expo.HostObjectCallbacks(
+      context, getter, set == nil ? nil : setter, propertyNamesGetter, deallocate)`;
+  if (source.includes(broken)) {
+    fs.writeFileSync(
+      runtimePath,
+      source.replace(
+        broken,
+        `    let callbacks = set == nil
+      ? expo.HostObjectCallbacks(context, getter, nil, propertyNamesGetter, deallocate)
+      : expo.HostObjectCallbacks(context, getter, setter, propertyNamesGetter, deallocate)`
+      )
+    );
+  }
+}
+
 const patchMarker = "KhaaoNow fallback build products";
 let script = fs.readFileSync(buildScriptPath, "utf8");
 

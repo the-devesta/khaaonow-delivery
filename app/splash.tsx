@@ -14,7 +14,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-const KhaaoNowLogo = require("../assets/images/DeliveryKhaaoNow.png");
+const KhaaoNowLogo = require("../assets/images/rider-splash.png");
 
 interface AnimatedSplashScreenProps {
   isAppReady: boolean;
@@ -23,7 +23,7 @@ interface AnimatedSplashScreenProps {
 }
 
 const MIN_DISPLAY_MS = 2400;
-const BRAND_COLOR = "#FFD230";
+const BRAND_COLOR = "#F9F8F4";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 

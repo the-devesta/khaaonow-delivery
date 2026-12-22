@@ -1,6 +1,7 @@
 import { AppLanguage, LANGUAGES, setSavedLanguage } from "@/i18n";
 import { Ionicons } from "@expo/vector-icons";
-import { Alert, TouchableOpacity } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { TouchableOpacity } from "react-native";
 import { useTranslation } from "react-i18next";
 
 type LanguageSwitchButtonProps = {

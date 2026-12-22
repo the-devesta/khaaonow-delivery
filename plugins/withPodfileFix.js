@@ -30,6 +30,8 @@ const withPodfileFix = (config) => {
         "  installer.pods_project.targets.each do |target|",
         "    target.build_configurations.each do |config|",
         "      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'",
+        "      # Xcode 27 refuses the old minimum versions some pods declare.",
+        "      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.4'",
         "    end",
         "    if target.name == 'Google-Maps-iOS-Utils' || target.name == 'Google-Maps-iOS-Utils-framework'",
         "      target.build_configurations.each do |config|",

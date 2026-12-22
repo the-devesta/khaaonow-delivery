@@ -8,6 +8,7 @@
  * support) lives behind one "Need help?" sheet. Turn-by-turn navigation is
  * handed to Google Maps, which riders already know.
  */
+import { BottomSheet } from "@/components/BottomSheet";
 import DeliveryMap from "@/components/map/DeliveryMap";
 import {
   Banner,
@@ -17,6 +18,7 @@ import {
   IconButton,
   ListGroup,
   ListRow,
+  NoteBox,
   Pill,
   Screen,
   rupees,
@@ -35,17 +37,8 @@ import * as Clipboard from "expo-clipboard";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ActivityIndicator,
-  Alert,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  RefreshControl,
-  Text,
-  View,
-} from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { ActivityIndicator, Linking, Modal, Platform, Pressable, RefreshControl, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Phase = "to_restaurant" | "at_restaurant" | "to_customer" | "at_customer" | "returning" | "done";
@@ -379,7 +372,7 @@ export default function OrderScreen() {
           <View className="p-4 gap-3">
             <View className="flex-row items-start gap-3">
               <View className="w-11 h-11 rounded-full bg-brand items-center justify-center">
-                <Ionicons name={place.icon} size={20} color={color.ink} />
+                <Ionicons name={place.icon} size={20} color="#fff" />
               </View>
               <View className="flex-1">
                 <Text className="text-xs font-bold uppercase tracking-wide text-muted">{place.kicker}</Text>
@@ -412,10 +405,12 @@ export default function OrderScreen() {
           </View>
         </Card>
 
+        <NoteBox label={t("v2.note")} text={order.deliveryNote} />
+
         {/* Money — the one thing riders must not get wrong */}
         {phase !== "done" ? (
           collectAmount ? (
-            <View className="bg-brand rounded-3xl p-4 flex-row items-center gap-3">
+            <View style={{ backgroundColor: color.gold }} className="rounded-3xl p-4 flex-row items-center gap-3">
               <Ionicons name="cash" size={28} color={color.ink} />
               <View className="flex-1">
                 <Text className="text-sm font-semibold text-ink">{t("order.collectCash")}</Text>
@@ -438,14 +433,15 @@ export default function OrderScreen() {
           </View>
           {order.items.length > 0 ? (
             <View className="mt-3 gap-2">
-              {order.items.map((item: { name: string; quantity: number }, i: number) => (
+              {order.items.map((item: { name: string; quantity: number; details?: string }, i: number) => (
                 <View key={`${item.name}-${i}`} className="flex-row items-center gap-3">
                   <View className="min-w-[34px] h-8 px-2 rounded-lg bg-brand-soft items-center justify-center">
                     <Text className="text-sm font-extrabold text-ink">{item.quantity}×</Text>
                   </View>
-                  <Text className="flex-1 text-base text-ink" numberOfLines={2}>
-                    {item.name}
-                  </Text>
+                  <View className="flex-1">
+                    <Text className="text-base text-ink">{item.name}</Text>
+                    {item.details ? <Text className="text-sm text-muted">{item.details}</Text> : null}
+                  </View>
                 </View>
               ))}
             </View>
@@ -466,9 +462,8 @@ export default function OrderScreen() {
 
 
       {/* Need help? — every non-primary action lives here */}
-      <Modal visible={helpOpen} transparent animationType="fade" onRequestClose={() => setHelpOpen(false)}>
-        <Pressable style={{ flex: 1, backgroundColor: color.overlay }} onPress={() => setHelpOpen(false)} />
-        <View style={{ paddingBottom: insets.bottom + 12 }} className="bg-canvas rounded-t-3xl px-4 pt-4 gap-3">
+      <BottomSheet visible={helpOpen} onClose={() => setHelpOpen(false)}>
+        <View style={{ paddingTop: 34, paddingBottom: insets.bottom + 12 }} className="px-4 gap-3">
           <Text className="text-lg font-bold text-ink px-1">{t("order.needHelp")}</Text>
           <ListGroup>
             {isActiveOrder && phase !== "returning" ? (
@@ -502,7 +497,7 @@ export default function OrderScreen() {
           </ListGroup>
           <Button title={t("common.close")} variant="outline" onPress={() => setHelpOpen(false)} />
         </View>
-      </Modal>
+      </BottomSheet>
     </>
   );
 }

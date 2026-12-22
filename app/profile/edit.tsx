@@ -5,7 +5,8 @@ import { useAuthStore } from "@/store/auth";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Text } from "react-native";
+import { Alert } from "@/components/SheetAlert";
+import { Text } from "react-native";
 
 export default function EditDetails() {
   const { t } = useTranslation();

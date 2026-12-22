@@ -38,7 +38,7 @@ export default function StepStrip({
                 <Ionicons
                   name={done ? "checkmark" : step.icon}
                   size={16}
-                  color={done ? "#fff" : active ? color.ink : color.faint}
+                  color={done || active ? "#fff" : color.faint}
                 />
               </View>
               <View
