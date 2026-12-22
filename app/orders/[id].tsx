@@ -313,7 +313,7 @@ export default function OrderScreen() {
     <>
       <Screen
         back
-        title={t("order.title", { number: String(order.orderNumber || order.id).slice(-6) })}
+        title={t("order.title", { number: String(order.orderNumber || order.id).slice(-4) })}
         subtitle={order.restaurantName}
         right={<IconButton icon="help-buoy-outline" label={t("order.needHelp")} onPress={() => setHelpOpen(true)} />}
         refreshControl={

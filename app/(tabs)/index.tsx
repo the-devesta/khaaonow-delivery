@@ -20,8 +20,8 @@ import { usePartnerStore } from "@/store/partner";
 import { color } from "@/theme/tokens";
 import { registerForPushNotificationsAsync, registerPushTokenWithBackend } from "@/utils/notifications";
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "@/components/SheetAlert";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StatusBar, Text, View } from "react-native";
@@ -110,8 +110,15 @@ export default function HomeScreen() {
     }
   };
 
+  // Coming back from an order: refresh, or the old order and earnings stay on screen.
+  useFocusEffect(
+    useCallback(() => {
+      void fetchDashboard();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [delivered]),
+  );
+
   useEffect(() => {
-    void fetchDashboard();
     fetchAssignedOrders();
     fetchRoutePlan();
     fetchAvailableOrders();
@@ -160,7 +167,7 @@ export default function HomeScreen() {
       ? activeOrders.filter((o) => o.status !== "delivered")
       : activeOrder && activeOrder.status !== "delivered"
         ? [activeOrder]
-        : dashboard?.activeOrder && dashboard.activeOrder.status !== "delivered"
+        : dashboard?.activeOrder && dashboard.activeOrder.status !== "delivered" && dashboard.activeOrder.id !== delivered
           ? [
               {
                 id: dashboard.activeOrder.id,

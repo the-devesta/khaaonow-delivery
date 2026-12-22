@@ -253,7 +253,7 @@ export default function EarningsScreen() {
                             {o.restaurantName}
                           </Text>
                           <Text className="text-xs text-muted">
-                            #{o.orderNumber} · {time(o.deliveredAt)}
+                            #{String(o.orderNumber).slice(-4)} · {time(o.deliveredAt)}
                             {o.distanceKm ? ` · ${o.distanceKm.toFixed(1)} km` : ""}
                           </Text>
                         </View>

@@ -12,6 +12,9 @@ let hapticTimer: ReturnType<typeof setInterval> | null = null;
 let ringtoneActive = false;
 let audioModeSet = false;
 
+// Set in a local .env to test without the sound.
+const muted = process.env.EXPO_PUBLIC_MUTE_RING === "1";
+
 const ensurePlayer = async () => {
   if (!audioModeSet) {
     audioModeSet = true;
@@ -30,15 +33,18 @@ const ensurePlayer = async () => {
 };
 
 export const playRingtone = async () => {
-  if (ringtoneActive) return;
+  if (muted || ringtoneActive) return;
   ringtoneActive = true;
   try {
     const p = await ensurePlayer();
+    // Accepted or skipped while the sound was still loading: stay quiet.
+    if (!ringtoneActive) return;
     p.seekTo(0);
     p.play();
   } catch (error) {
     console.log("[Ringtone] playback failed", error);
   }
+  if (hapticTimer) clearInterval(hapticTimer);
   void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => undefined);
   hapticTimer = setInterval(() => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
