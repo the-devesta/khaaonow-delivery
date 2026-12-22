@@ -33,6 +33,8 @@ export default function DocTile({
     value && value.startsWith("http") ? value : undefined,
   );
   const done = Boolean(value);
+  // The value can change from outside (pick-all), so prefer it over an older preview.
+  const shown = value && value.startsWith("http") ? value : preview;
 
   const pick = async (source: "camera" | "library") => {
     try {
@@ -93,8 +95,8 @@ export default function DocTile({
       className={`flex-1 rounded-2xl overflow-hidden border-2 ${
         done ? "border-success bg-surface" : "border-dashed border-line bg-surface"
       }`}>
-      {preview ? (
-        <Image source={{ uri: preview }} style={{ flex: 1 }} resizeMode="cover" />
+      {shown ? (
+        <Image source={{ uri: shown }} style={{ flex: 1 }} resizeMode="cover" />
       ) : (
         <View className="flex-1 items-center justify-center gap-1.5 p-2">
           {uploading ? (

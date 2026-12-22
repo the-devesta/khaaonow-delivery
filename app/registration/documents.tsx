@@ -3,6 +3,7 @@
  * saves the moment it's taken, so leaving and coming back keeps progress.
  */
 import { Banner, BottomBar, Button, Field, Screen } from "@/components/kit";
+import BulkPick from "@/components/signup/BulkPick";
 import DocTile from "@/components/signup/DocTile";
 import SignupHeader from "@/components/signup/SignupHeader";
 import { ApiService } from "@/services/api";
@@ -35,6 +36,7 @@ export default function DocumentsStep() {
   const saveDoc = async (field: DocField, reference: string) => {
     setDocs((d) => ({ ...d, [field]: reference }));
     const res = await ApiService.uploadDocuments({ [field]: reference });
+    if (!res.success) setDocs((d) => ({ ...d, [field]: undefined }));
     if (!res.success) Alert.alert(t("signup.saveFailed"), res.message || t("common.tryAgain"));
   };
 
@@ -78,6 +80,21 @@ export default function DocumentsStep() {
       <SignupHeader step={2} title={t("signup.docsTitle")} body={t("signup.docsBody")} />
 
       <Banner tone="info" icon="shield-checkmark-outline" title={t("signup.privateTitle")} body={t("signup.privateBody")} />
+
+      <BulkPick
+        folder="kyc_docs"
+        onUploaded={saveDoc}
+        slots={[
+          { field: "aadhaarPhoto" as const, label: t("signup.aadhaarCard"), done: !!docs.aadhaarPhoto },
+          { field: "panPhoto" as const, label: t("signup.panCard"), done: !!docs.panPhoto },
+          ...(motor
+            ? [
+                { field: "drivingLicensePhoto" as const, label: t("signup.licence"), done: !!docs.drivingLicensePhoto },
+                { field: "rcPhoto" as const, label: t("signup.rc"), done: !!docs.rcPhoto },
+              ]
+            : []),
+        ]}
+      />
 
       <View className="flex-row gap-3">
         <DocTile label={t("signup.selfie")} folder="profile_photos" selfie value={docs.profilePhoto} onUploaded={(r) => saveDoc("profilePhoto", r)} />
