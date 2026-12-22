@@ -1,4 +1,5 @@
 /** Application not approved — explain and offer support. */
+import { useSupportPhone } from "@/hooks/useSupportPhone";
 import { Button, ListGroup, ListRow } from "@/components/kit";
 import { useAuthStore } from "@/store/auth";
 import { color } from "@/theme/tokens";
@@ -12,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function AccountRejected() {
   const { t } = useTranslation();
+  const supportPhone = useSupportPhone();
   const insets = useSafeAreaInsets();
   const { logout } = useAuthStore();
 
@@ -26,7 +28,7 @@ export default function AccountRejected() {
         <Text className="text-2xl font-extrabold text-ink text-center">{t("rejected.title")}</Text>
         <Text className="text-base text-ink-soft text-center">{t("rejected.body")}</Text>
       </View>
-      <Button title={t("order.callSupport")} icon="call" onPress={() => openPhoneDialer("+919875054898")} />
+      <Button title={t("order.callSupport")} icon="call" onPress={() => openPhoneDialer(supportPhone)} />
       <ListGroup>
         <ListRow
           icon="log-out-outline"

@@ -2,6 +2,7 @@
  * Waiting for approval. Checks automatically every 30s (and on "Check now"),
  * and moves into the app the moment an admin approves the rider.
  */
+import { useSupportPhone } from "@/hooks/useSupportPhone";
 import { Button, Card, ListGroup, ListRow } from "@/components/kit";
 import { useAuthStore } from "@/store/auth";
 import { color } from "@/theme/tokens";
@@ -15,7 +16,6 @@ import { BackHandler, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { signupEdit } from "@/utils/signupEdit";
 
-const SUPPORT_PHONE = "+919875054898";
 const PENDING_ROUTE = "/registration/account-pending";
 
 export default function AccountPending() {
@@ -24,6 +24,7 @@ export default function AccountPending() {
     signupEdit.stop();
   }, []);
   const { t } = useTranslation();
+  const supportPhone = useSupportPhone();
   const insets = useSafeAreaInsets();
   const { logout, fetchProfile, partner } = useAuthStore();
   const [checking, setChecking] = useState(false);
@@ -93,7 +94,7 @@ export default function AccountPending() {
       ) : null}
 
       <ListGroup>
-        <ListRow icon="call-outline" title={t("order.callSupport")} subtitle="+91 98750 54898" onPress={() => openPhoneDialer(SUPPORT_PHONE)} />
+        <ListRow icon="call-outline" title={t("order.callSupport")} onPress={() => openPhoneDialer(supportPhone)} />
         <ListRow icon="create-outline" title={t("pending.editDetails")} onPress={() => {
             signupEdit.start();
             router.replace("/registration/about");

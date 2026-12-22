@@ -2,6 +2,7 @@
  * Profile — one list: your details, payout account, language, alerts, help,
  * app version, log out. Delete account sits at the very bottom.
  */
+import { useSupportPhone } from "@/hooks/useSupportPhone";
 import { Card, ListGroup, ListRow, Pill, SectionTitle, TabScreen } from "@/components/kit";
 import UpdateAppDialog from "@/components/UpdateAppDialog";
 import { useAppUpdateCheck } from "@/hooks/useAppUpdateCheck";
@@ -22,8 +23,6 @@ import { useTranslation } from "react-i18next";
 import { Alert } from "@/components/SheetAlert";
 import { Image, Linking, RefreshControl, ScrollView, Switch, Text, View } from "react-native";
 
-const SUPPORT_PHONE = "+919875054898";
-const SUPPORT_WHATSAPP = "919875054898";
 
 const initials = (name?: string) =>
   (name || "KN")
@@ -36,6 +35,7 @@ const initials = (name?: string) =>
 export default function ProfileScreen() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
+  const supportPhone = useSupportPhone();
   const { partner, phoneNumber, fetchProfile, logout } = useAuthStore();
   const p = partner as any;
   const appUpdate = useAppUpdateCheck();
@@ -83,8 +83,8 @@ export default function ProfileScreen() {
 
   const whatsapp = async () => {
     const text = encodeURIComponent(t("me.whatsappText", { name: p?.name || "", phone: phoneNumber || "" }));
-    const app = `whatsapp://send?phone=${SUPPORT_WHATSAPP}&text=${text}`;
-    Linking.openURL((await Linking.canOpenURL(app)) ? app : `https://api.whatsapp.com/send?phone=${SUPPORT_WHATSAPP}&text=${text}`);
+    // The wa.me link opens WhatsApp when installed and the web page otherwise.
+    Linking.openURL(`https://wa.me/${supportPhone.slice(1)}?text=${text}`).catch(() => openPhoneDialer(supportPhone));
   };
 
   const confirmLogout = () =>
@@ -204,7 +204,7 @@ export default function ProfileScreen() {
 
         <SectionTitle title={t("me.help")} />
         <ListGroup>
-          <ListRow icon="call-outline" title={t("me.callSupport")} subtitle="+91 98750 54898" onPress={() => openPhoneDialer(SUPPORT_PHONE)} />
+          <ListRow icon="call-outline" title={t("me.callSupport")} onPress={() => openPhoneDialer(supportPhone)} />
           <ListRow icon="logo-whatsapp" title={t("me.whatsappSupport")} onPress={whatsapp} />
         </ListGroup>
 

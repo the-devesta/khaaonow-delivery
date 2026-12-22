@@ -8,6 +8,7 @@
  * support) lives behind one "Need help?" sheet. Turn-by-turn navigation is
  * handed to Google Maps, which riders already know.
  */
+import { useSupportPhone } from "@/hooks/useSupportPhone";
 import { BottomSheet } from "@/components/BottomSheet";
 import DeliveryMap from "@/components/map/DeliveryMap";
 import {
@@ -32,8 +33,8 @@ import { Location, useOrderStore } from "@/store/orders";
 import { color } from "@/theme/tokens";
 import { formatAddressText, OrderView, transformApiOrder } from "@/utils/orderView";
 import { openPhoneDialer } from "@/utils/phone";
+import { callThrough } from "@/utils/callThrough";
 import { Ionicons } from "@expo/vector-icons";
-import * as Clipboard from "expo-clipboard";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -76,6 +77,7 @@ export default function OrderScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { t } = useTranslation();
+  const supportPhone = useSupportPhone();
   const insets = useSafeAreaInsets();
   const {
     activeOrder,
@@ -175,7 +177,7 @@ export default function OrderScreen() {
         kicker: t("order.deliverTo"),
         name: order.customerName,
         address: formatAddressText(order.customerAddress, t("order.addressUnavailable")),
-        phone: order.customerPhone,
+        target: "customer" as const,
         location: order.dropLocation,
         icon: "person" as const,
       }
@@ -183,7 +185,7 @@ export default function OrderScreen() {
         kicker: t("order.pickUpFrom"),
         name: order.restaurantName,
         address: formatAddressText(order.restaurantAddress, t("order.addressUnavailable")),
-        phone: order.restaurantPhone,
+        target: "restaurant" as const,
         location: order.pickupLocation,
         icon: "restaurant" as const,
       };
@@ -214,13 +216,7 @@ export default function OrderScreen() {
     Linking.openURL(web).catch(() => Alert.alert(t("order.mapsUnavailable")));
   };
 
-  const call = () => {
-    if (!place.phone) {
-      Alert.alert(t("order.phoneUnavailable"));
-      return;
-    }
-    openPhoneDialer(place.phone);
-  };
+  const call = () => void callThrough(String(order.id), place.target);
 
   const advance = async (next: "delivery_partner_reached" | "delivery_partner_picked_up" | "delivery_partner_reached_user_dest") => {
     setBusy(true);
@@ -394,12 +390,11 @@ export default function OrderScreen() {
                 </View>
               </View>
             ) : null}
-            {/* Both numbers always visible, so the rider can dial or copy
-                even when the phone's dialer link fails. */}
             {isActiveOrder ? (
               <View className="border-t border-line pt-1">
-                <ContactRow icon="person" label={t("order.customer")} name={order.customerName} phone={order.customerPhone} />
-                <ContactRow icon="restaurant" label={t("order.restaurant")} name={order.restaurantName} phone={order.restaurantPhone} />
+                <ContactRow icon="person" label={t("order.customer")} name={order.customerName} onCall={() => callThrough(String(order.id), "customer")} />
+                <ContactRow icon="restaurant" label={t("order.restaurant")} name={order.restaurantName} onCall={() => callThrough(String(order.id), "restaurant")} />
+                <Text className="text-xs text-muted">{t("order.privateCall")}</Text>
               </View>
             ) : null}
           </View>
@@ -472,10 +467,9 @@ export default function OrderScreen() {
             <ListRow
               icon="headset-outline"
               title={t("order.callSupport")}
-              subtitle="+91 98750 54898"
               onPress={() => {
                 setHelpOpen(false);
-                openPhoneDialer("+919875054898");
+                openPhoneDialer(supportPhone);
               }}
             />
             {isActiveOrder && phase !== "returning" ? (
@@ -506,41 +500,24 @@ function ContactRow({
   icon,
   label,
   name,
-  phone,
+  onCall,
 }: {
   icon: "person" | "restaurant";
   label: string;
   name?: string;
-  phone?: string;
+  onCall: () => void;
 }) {
   const { t } = useTranslation();
-  const copy = async () => {
-    if (!phone) return;
-    await Clipboard.setStringAsync(phone);
-    Alert.alert(t("order.copied"), phone);
-  };
   return (
     <View className="flex-row items-center gap-3 py-2">
       <Ionicons name={icon} size={18} color={color.muted} />
       <View className="flex-1">
-        <Text className="text-xs text-muted">
-          {label}
-          {name ? ` · ${name}` : ""}
-        </Text>
-        <Text selectable onLongPress={copy} className="text-base font-bold text-ink">
-          {phone || t("order.noNumber")}
-        </Text>
+        <Text className="text-xs text-muted">{label}</Text>
+        <Text className="text-base font-bold text-ink">{name || label}</Text>
       </View>
-      {phone ? (
-        <>
-          <Pressable onPress={copy} hitSlop={8} accessibilityLabel={t("order.copy")} className="w-10 h-10 rounded-full bg-canvas items-center justify-center">
-            <Ionicons name="copy-outline" size={18} color={color.ink} />
-          </Pressable>
-          <Pressable onPress={() => openPhoneDialer(phone)} hitSlop={8} accessibilityLabel={t("order.call")} className="w-10 h-10 rounded-full bg-success-soft items-center justify-center">
-            <Ionicons name="call" size={18} color={color.success} />
-          </Pressable>
-        </>
-      ) : null}
+      <Pressable onPress={onCall} hitSlop={8} accessibilityLabel={`${t("order.call")} ${label}`} className="w-10 h-10 rounded-full bg-success-soft items-center justify-center">
+        <Ionicons name="call" size={18} color={color.success} />
+      </Pressable>
     </View>
   );
 }
