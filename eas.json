@@ -65,6 +65,12 @@
         "ascAppId": "6762286394",
         "appleTeamId": "63DRL842JX"
       }
+    },
+    "testing": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "completed"
+      }
     }
   }
 }

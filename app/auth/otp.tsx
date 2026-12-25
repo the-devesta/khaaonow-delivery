@@ -1,4 +1,5 @@
 /** OTP — 6 boxes, verifies automatically on the 6th digit. */
+import { track } from "@/utils/analytics";
 import { Button, IconButton } from "@/components/kit";
 import { useWhatsAppAuth } from "@/hooks/use-whatsapp-auth";
 import { useAuthStore } from "@/store/auth";
@@ -40,6 +41,7 @@ export default function OtpScreen() {
     try {
       const response = await verifyOtp(phoneNumber, code);
       if (response.success && response.data) {
+        track("login");
         await setAuthenticated(
           true,
           response.data.deliveryPartnerId,

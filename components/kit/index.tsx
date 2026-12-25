@@ -652,6 +652,16 @@ export function Segmented<T extends string>({
 }
 
 /** What the customer asked for. Loud on purpose, so it is never missed. */
+/** Whether the restaurant has the food ready. Shown until the rider picks it up. */
+export function ReadyBanner({ ready, readyText, waitText }: { ready?: boolean; readyText: string; waitText: string }) {
+  return (
+    <View style={{ backgroundColor: ready ? "#E3F2E6" : "#F1ECE4" }} className="rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5">
+      <Ionicons name={ready ? "checkmark-circle" : "time-outline"} size={22} color={ready ? "#1F7A33" : color.muted} />
+      <Text className="flex-1 text-base font-bold" style={{ color: ready ? "#1F7A33" : color.muted }}>{ready ? readyText : waitText}</Text>
+    </View>
+  );
+}
+
 export function NoteBox({ label, text }: { label: string; text?: string }) {
   if (!text) return null;
   return (

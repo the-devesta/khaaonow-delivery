@@ -5,7 +5,8 @@
  *   3. Order requests still waiting
  *   4. Today's earnings and deliveries
  */
-import { Banner, Button, Card, NoteBox, Pill, SectionTitle, TabScreen, rupees } from "@/components/kit";
+import { Banner, Button, Card, NoteBox, Pill, SectionTitle, TabScreen, rupees, ReadyBanner } from "@/components/kit";
+import { BEFORE_PICKUP } from "@/utils/foodReady";
 import { LanguageSwitchButton } from "@/components/LanguageSwitchButton";
 import LocationTrackingBanner from "@/components/LocationTrackingBanner";
 import MissedOrderCard from "@/components/orders/MissedOrderCard";
@@ -279,6 +280,11 @@ export default function HomeScreen() {
                     <Text className="flex-1 text-sm text-ink-soft" numberOfLines={1}>
                       {order.customerAddress}
                     </Text>
+                  </View>
+                ) : null}
+                {BEFORE_PICKUP.includes(order.status) ? (
+                  <View className="mt-3">
+                    <ReadyBanner ready={order.foodReady} readyText={t("v2.foodReady")} waitText={t("v2.foodCooking")} />
                   </View>
                 ) : null}
                 {order.deliveryNote ? (

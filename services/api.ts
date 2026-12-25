@@ -1,3 +1,4 @@
+import { appHeader } from "@/utils/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios, { AxiosError, AxiosInstance } from "axios";
 import Constants from "expo-constants";
@@ -265,6 +266,7 @@ class ApiClient {
     // Request Interceptor
     this.client.interceptors.request.use(
       async (config) => {
+        Object.assign(config.headers, appHeader);
         const token = await getDeliveryPartnerToken();
         if (token) {
           console.log("🔑 [API] Attaching token to request:", config.url);

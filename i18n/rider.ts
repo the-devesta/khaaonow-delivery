@@ -6,6 +6,12 @@
 export const riderStrings = {
   en: {
     v2: {
+      foodReady: "Food is ready. Pick it up.",
+      foodCooking: "Restaurant is preparing the food",
+      bgTitle: "Allow location all the time",
+      bgBody: "KhaaoNow Delivery collects your location to give you nearby orders and to show your delivery live to the customer, even when the app is closed or not in use, while you are online. It stops when you go offline.\n\nOn the next screen choose “Allow all the time”.",
+      bgContinue: "Continue",
+      bgLater: "Not now",
       note: "Customer note",
       permTitle: "Allow 2 things",
       permBody: "So orders can reach you.",
@@ -338,6 +344,7 @@ export const riderStrings = {
       alreadyPaid: "Already paid online",
       dontCollect: "Don't take any money. Hand over the order, then mark it delivered.",
       takeCash: "Take {{amount}} in cash",
+      orderChanged: "The order changed after payment. Take only this extra amount.",
       thenCode: "Then ask the customer for their delivery code.",
       deliveryCode: "Delivery code",
       sendFirst: "We'll send a 6-digit code to the customer.",
@@ -355,6 +362,12 @@ export const riderStrings = {
   },
   hi: {
     v2: {
+      foodReady: "खाना तैयार है। ले लीजिए।",
+      foodCooking: "रेस्टोरेंट खाना बना रहा है",
+      bgTitle: "हर समय लोकेशन की अनुमति दें",
+      bgBody: "KhaaoNow Delivery आपके ऑनलाइन रहने पर आपकी लोकेशन लेता है, ताकि पास के ऑर्डर मिलें और ग्राहक डिलीवरी लाइव देख सके, ऐप बंद होने या इस्तेमाल में न होने पर भी। ऑफ़लाइन होते ही यह रुक जाता है।\n\nअगली स्क्रीन पर “हर समय अनुमति दें” चुनें।",
+      bgContinue: "आगे बढ़ें",
+      bgLater: "अभी नहीं",
       note: "ग्राहक का संदेश",
       permTitle: "2 चीज़ें चालू करें",
       permBody: "ताकि ऑर्डर आप तक पहुँचें।",
@@ -686,6 +699,7 @@ export const riderStrings = {
       alreadyPaid: "ऑनलाइन भुगतान हो चुका है",
       dontCollect: "कोई पैसा न लें। ऑर्डर सौंपें, फिर डिलीवर किया चिह्नित करें।",
       takeCash: "{{amount}} कैश लें",
+      orderChanged: "पेमेंट के बाद ऑर्डर बदला है। सिर्फ़ यह बाकी रकम लें।",
       thenCode: "फिर ग्राहक से उनका डिलीवरी कोड पूछें।",
       deliveryCode: "डिलीवरी कोड",
       sendFirst: "हम ग्राहक को 6 अंकों का कोड भेजेंगे।",
@@ -703,6 +717,12 @@ export const riderStrings = {
   },
   gu: {
     v2: {
+      foodReady: "ખાવાનું તૈયાર છે. લઈ લો.",
+      foodCooking: "રેસ્ટોરન્ટ ખાવાનું બનાવે છે",
+      bgTitle: "લોકેશન હંમેશા ચાલુ રાખવાની પરવાનગી આપો",
+      bgBody: "તમે ઓનલાઇન હો ત્યારે KhaaoNow Delivery તમારું લોકેશન લે છે, જેથી નજીકના ઓર્ડર મળે અને ગ્રાહક ડિલિવરી લાઇવ જોઈ શકે, ઍપ બંધ હોય કે વપરાતી ન હોય ત્યારે પણ. ઓફલાઇન થતાં જ તે બંધ થાય છે.\n\nઆગલી સ્ક્રીન પર “હંમેશા પરવાનગી આપો” પસંદ કરો.",
+      bgContinue: "આગળ વધો",
+      bgLater: "હમણાં નહીં",
       note: "ગ્રાહકની સૂચના",
       permTitle: "2 વસ્તુ ચાલુ કરો",
       permBody: "જેથી ઓર્ડર તમારા સુધી પહોંચે.",
@@ -1034,6 +1054,7 @@ export const riderStrings = {
       alreadyPaid: "ઓનલાઇન ચૂકવણી થઈ ગઈ છે",
       dontCollect: "કોઈ પૈસા ન લો. ઓર્ડર સોંપો, પછી ડિલિવર થયું ચિહ્નિત કરો.",
       takeCash: "{{amount}} કેશ લો",
+      orderChanged: "પેમેન્ટ પછી ઓર્ડર બદલાયો છે. ફક્ત આ બાકી રકમ લો.",
       thenCode: "પછી ગ્રાહક પાસેથી ડિલિવરી કોડ પૂછો.",
       deliveryCode: "ડિલિવરી કોડ",
       sendFirst: "અમે ગ્રાહકને 6 અંકનો કોડ મોકલીશું.",

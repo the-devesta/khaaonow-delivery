@@ -13,6 +13,7 @@ import AppStatusGate from "@/components/AppStatusGate";
 import { SheetAlertHost } from "@/components/SheetAlert";
 import { loadSavedLanguage } from "@/i18n";
 import "../global.css";
+import { startAnalytics, useScreenTracking } from "@/utils/analytics";
 // Registers the TaskManager task at module load time so the OS can invoke it
 // in a headless JS context (app backgrounded/killed) without this screen
 // having ever mounted.
@@ -23,8 +24,11 @@ import * as Notifications from "expo-notifications";
 import { useAuthStore } from "@/store/auth";
 import { useOrderStore } from "@/store/orders";
 
+startAnalytics();
+
 export default function RootLayout() {
   const partnerId = useAuthStore((state) => state.partner?.id);
+  useScreenTracking(partnerId);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const authToken = useAuthStore((state) => state.token);
 

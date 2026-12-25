@@ -5,7 +5,8 @@ import Constants from "expo-constants";
 import * as Location from "expo-location";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/SheetAlert";
-import { AppState, AppStateStatus } from "react-native";
+import { AppState, AppStateStatus, Platform } from "react-native";
+import i18n from "@/i18n";
 
 interface LocationTrackingOptions {
   updateInterval?: number; // in milliseconds
@@ -31,6 +32,19 @@ interface LocationTrackingState {
 const ACTIVE_DELIVERY_UPDATE_INTERVAL = 5000; // 5 seconds
 const ACTIVE_DELIVERY_DISTANCE_THRESHOLD = 10; // 10 meters
 const IS_EXPO_GO = Constants.appOwnership === "expo";
+
+// One sheet at a time, however many screens track location; "Not now" holds until the app restarts.
+let explaining: Promise<boolean> | null = null;
+function explainBackgroundLocation() {
+  if (Platform.OS !== "android") return Promise.resolve(true);
+  explaining ??= new Promise<boolean>((resolve) => {
+    Alert.alert(i18n.t("v2.bgTitle"), i18n.t("v2.bgBody"), [
+      { text: i18n.t("v2.bgContinue"), onPress: () => resolve(true) },
+      { text: i18n.t("v2.bgLater"), style: "cancel", onPress: () => resolve(false) },
+    ]);
+  });
+  return explaining;
+}
 
 export function useLocationTracking(options: LocationTrackingOptions = {}) {
   const {
@@ -99,8 +113,13 @@ export function useLocationTracking(options: LocationTrackingOptions = {}) {
         // foreground tracking on it, but it's required for the background
         // task to actually receive updates while the app isn't focused.
         try {
-          const { status: backgroundStatus } =
-            await Location.requestBackgroundPermissionsAsync();
+          let { status: backgroundStatus } =
+            await Location.getBackgroundPermissionsAsync();
+          // Google Play: say what is collected and why before asking for it.
+          if (backgroundStatus !== "granted" && (await explainBackgroundLocation())) {
+            ({ status: backgroundStatus } =
+              await Location.requestBackgroundPermissionsAsync());
+          }
           setState((prev) => ({
             ...prev,
             backgroundPermissionDenied: backgroundStatus !== "granted",

@@ -9,9 +9,9 @@ import { openPhoneDialer } from "@/utils/phone";
  */
 export async function callThrough(orderId: string, target: "customer" | "restaurant") {
   try {
-    const res = await apiClient.post<{ data: { number: string; masked: boolean } }>("/calls", { orderId, target });
-    const { number, masked } = res.data;
-    if (masked) {
+    const res = await apiClient.post<{ data: { number: string; masked: boolean; direct?: boolean } }>("/calls", { orderId, target });
+    const { number, masked, direct } = res.data;
+    if (masked || direct) {
       openPhoneDialer(number);
       return;
     }

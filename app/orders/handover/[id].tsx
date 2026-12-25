@@ -44,6 +44,7 @@ export default function HandoverScreen() {
   const isCash = order?.paymentType === "cash";
   const isPaid = order?.paymentStatus === "completed" || order?.paymentStatus === "paid";
   const collectCash = Boolean(isCash && !isPaid);
+  const extra = isPaid && !collectCash ? (order?.extraToCollect ?? 0) : 0;
   const amount = order?.totalAmount ?? 0;
   const stage: Stage = chosenStage ?? (collectCash ? "method" : "confirm");
   const cashSelected = collectCash && stage === "confirm" && !paidByQr;
@@ -63,7 +64,7 @@ export default function HandoverScreen() {
       setDriverLocation(currentLocation);
       const response = await ApiService.updateOrderStatus(String(id), "delivered", {
         currentLocation,
-        ...(cashSelected ? { cashCollected: true } : {}),
+        ...(cashSelected || extra > 0 ? { cashCollected: true } : {}),
       });
       if (!response.success) {
         Alert.alert(t("order.couldNotComplete"), response.message || t("common.tryAgain"));
@@ -82,11 +83,11 @@ export default function HandoverScreen() {
 
   const confirmFinish = () => {
     if (!canDeliver) return;
-    if (!cashSelected) {
+    if (!cashSelected && !extra) {
       void finish();
       return;
     }
-    Alert.alert(t("handover.confirmCashTitle"), t("handover.confirmCashBody", { amount: rupees(amount) }), [
+    Alert.alert(t("handover.confirmCashTitle"), t("handover.confirmCashBody", { amount: rupees(extra || amount) }), [
       { text: t("common.cancel"), style: "cancel" },
       { text: t("handover.cashReceivedDeliver"), onPress: () => void finish() },
     ]);
@@ -115,7 +116,7 @@ export default function HandoverScreen() {
       footer={stage === "confirm" ? (
         <BottomBar>
           <Button
-            title={cashSelected ? t("handover.cashReceivedDeliver") : t("handover.markDelivered")}
+            title={cashSelected || extra ? t("handover.cashReceivedDeliver") : t("handover.markDelivered")}
             icon="checkmark-circle"
             variant="success"
             loading={finishing}
@@ -152,7 +153,9 @@ export default function HandoverScreen() {
 
       {stage === "confirm" && (
         <>
-          {paidByQr ? (
+          {extra > 0 ? (
+            <Banner tone="warning" icon="cash-outline" title={t("handover.takeCash", { amount: rupees(extra) })} body={t("handover.orderChanged")} />
+          ) : paidByQr ? (
             <Banner tone="success" icon="checkmark-circle" title={t("handover.upiReceived")} />
           ) : cashSelected ? (
             <Banner tone="warning" icon="cash-outline" title={t("handover.takeCash", { amount: rupees(amount) })} body={t("handover.cashConfirmationHint")} />

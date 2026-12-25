@@ -1,3 +1,4 @@
+import { track } from "@/utils/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Alert } from "react-native";
 import { create } from "zustand";
@@ -5,6 +6,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { ApiService } from "../services/api";
 import { updateDriverLocationInFirebase } from "../services/driverTrackingService";
 import { subscribeToDeliveryRealtime } from "../services/realtime.service";
+import { isFoodReady } from "../utils/foodReady";
 import { socketService } from "../services/socket";
 import { useAuthStore } from "./auth";
 
@@ -109,6 +111,7 @@ export interface Order {
   totalAmount?: number;
   items: { name: string; quantity: number; details?: string }[];
   deliveryNote?: string;
+  foodReady?: boolean;
   paymentType: "cash" | "online";
   paymentStatus?: "pending" | "completed" | "paid" | "failed";
   status: OrderStatus;
@@ -282,6 +285,7 @@ function transformSocketOrder(order: any): Order {
     earnings,
     totalAmount: order.totalAmount,
     deliveryNote: order.deliveryNote || "",
+    foodReady: isFoodReady(order),
     items:
       order.items?.map((item: any) => ({
         details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),
@@ -684,6 +688,7 @@ export const useOrderStore = create<OrderState>()(
 
       // ── Accept order ─────────────────────────────────────────────────────────────
       acceptOrder: async (orderId: string) => {
+        track("delivery_accept_tapped");
         const session = useAuthStore.getState();
         const generation = offerGeneration;
         try {
@@ -879,6 +884,7 @@ export const useOrderStore = create<OrderState>()(
           orderId?: string;
         },
       ): Promise<boolean> => {
+        track(`delivery_${status}`);
         const session = useAuthStore.getState();
         const generation = offerGeneration;
         try {
@@ -1222,6 +1228,7 @@ export const useOrderStore = create<OrderState>()(
                 0,
               totalAmount: order.totalAmount,
               deliveryNote: order.deliveryNote || "",
+              foodReady: isFoodReady(order),
               items:
                 order.items?.map((item: any) => ({
                   details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),

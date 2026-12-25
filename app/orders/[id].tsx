@@ -22,8 +22,8 @@ import {
   NoteBox,
   Pill,
   Screen,
-  rupees,
-} from "@/components/kit";
+  rupees, ReadyBanner } from "@/components/kit";
+import { BEFORE_PICKUP } from "@/utils/foodReady";
 import StepStrip from "@/components/order/StepStrip";
 import { useLocationTracking } from "@/hooks/useLocationTracking";
 import { ApiService } from "@/services/api";
@@ -113,6 +113,11 @@ export default function OrderScreen() {
   useEffect(() => {
     void fetchOrder();
   }, [fetchOrder]);
+
+  // The kitchen marking the food ready arrives with the store's live updates.
+  const liveReady = useOrderStore(
+    (s) => !!(s.activeOrders.find((o) => o.id === id) ?? (s.activeOrder?.id === id ? s.activeOrder : null))?.foodReady,
+  );
 
   // Payment confirmations for UPI QR arrive over socket and Firebase.
   useEffect(() => {
@@ -399,6 +404,10 @@ export default function OrderScreen() {
             ) : null}
           </View>
         </Card>
+
+        {BEFORE_PICKUP.includes(order.status) ? (
+          <ReadyBanner ready={order.foodReady || liveReady} readyText={t("v2.foodReady")} waitText={t("v2.foodCooking")} />
+        ) : null}
 
         <NoteBox label={t("v2.note")} text={order.deliveryNote} />
 

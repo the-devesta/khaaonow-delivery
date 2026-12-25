@@ -42,9 +42,11 @@ const plugins = [
     "expo-notifications",
     {
       icon: "./assets/images/rider-icon.png",
-      color: "#C8431A",
+      color: "#1F2A5C",
     },
   ],
+  "@react-native-firebase/app",
+  ["@react-native-firebase/analytics", { ios: { withoutAdIdSupport: true } }],
   "expo-secure-store",
   "expo-status-bar",
   "expo-web-browser",
@@ -55,6 +57,7 @@ const plugins = [
         useFrameworks: "static",
         newArchEnabled: true,
         deploymentTarget: "16.4",
+        forceStaticLinking: ["RNFBApp", "RNFBAnalytics"],
       },
       android: {
         newArchEnabled: true,
@@ -76,7 +79,7 @@ module.exports = {
   expo: {
     name: "Rider",
     slug: "khaaonow-delivery",
-    version: "1.0.15",
+    version: "2.0.0",
     orientation: "portrait",
     icon: "./assets/images/rider-icon.png",
     scheme: "khaaonowdelivery",
@@ -107,7 +110,7 @@ module.exports = {
       supportsTablet: false,
       requireFullScreen: true,
       bundleIdentifier: "com.khaaonow.delivery",
-      buildNumber: "2026110601",
+      buildNumber: "2026122402",
       config: {
         googleMapsApiKey: GOOGLE_MAPS_IOS_API_KEY,
       },
@@ -138,7 +141,7 @@ module.exports = {
     android: {
       package: "com.khaaonow.delivery",
       softwareKeyboardLayoutMode: "resize",
-      versionCode: 2026110601,
+      versionCode: 2026122402,
       config: {
         googleMaps: {
           apiKey: GOOGLE_MAPS_ANDROID_API_KEY,
@@ -147,7 +150,7 @@ module.exports = {
       googleServicesFile:
         process.env.ANDROID_GOOGLE_SERVICES_JSON || "./google-services.json",
       adaptiveIcon: {
-        backgroundColor: "#C8431A",
+        backgroundColor: "#1F2A5C",
         foregroundImage: "./assets/images/rider-adaptive.png",
       },
       edgeToEdgeEnabled: true,

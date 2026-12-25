@@ -2,7 +2,7 @@
   "expo": {
     "name": "Rider",
     "slug": "khaaonow-delivery",
-    "version": "1.0.15",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/rider-icon.png",
     "scheme": "khaaonowdelivery",
@@ -12,15 +12,15 @@
       "supportsTablet": false,
       "requireFullScreen": true,
       "bundleIdentifier": "com.khaaonow.delivery",
-      "buildNumber": "2026110601",
+      "buildNumber": "2026122402",
       "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "package": "com.khaaonow.delivery",
-      "versionCode": 2026110601,
+      "versionCode": 2026122402,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#C8431A",
+        "backgroundColor": "#1F2A5C",
         "foregroundImage": "./assets/images/rider-adaptive.png"
       },
       "edgeToEdgeEnabled": true,

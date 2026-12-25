@@ -2,6 +2,7 @@
  * Order payload helpers shared by the order screen: tolerate every location
  * and address shape the backend returns and flatten an order for display.
  */
+import { isFoodReady } from "@/utils/foodReady";
 import type { Location } from "@/store/orders";
 
 export function formatAddressText(
@@ -119,6 +120,8 @@ export function transformApiOrder(raw: any) {
     dropLocation,
     earnings,
     totalAmount,
+    // Paid already, then the order was changed: this much more is still to be taken in cash.
+    extraToCollect: Math.max(0, Number(raw.paymentDifference) || 0),
     returnReason:
       raw.status === "returning_to_restaurant"
         ? raw.pendingDecision?.reason
@@ -135,6 +138,7 @@ export function transformApiOrder(raw: any) {
         details: [item.customizations, item.specialInstructions].filter(Boolean).join(" · "),
       })) || [],
     deliveryNote: String(raw.deliveryNote || "").trim(),
+    foodReady: isFoodReady(raw),
     createdAt: new Date(raw.createdAt),
     estimatedTime: (() => {
       const raw2 = raw.deliveryInfo?.durationMinutes;
