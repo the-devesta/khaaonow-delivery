@@ -1,7 +1,7 @@
 import { Location } from "@/store/orders";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Image, Platform, StyleSheet, TouchableOpacity, View } from "react-native";
 import MapView, {
   Marker,
   Polyline,
@@ -735,11 +735,14 @@ export default function DeliveryMap({
             anchor={{ x: 0.5, y: 0.5 }}
             zIndex={2}
             flat={Platform.OS === "android"}
-            tracksViewChanges={trackMarkerChanges}
-            rotation={driverHeading}>
-            <View style={[styles.markerBubble, styles.driverBubble]}>
-              <MaterialCommunityIcons name="motorbike" size={18} color="#fff" />
-            </View>
+            tracksViewChanges={trackMarkerChanges}>
+            {/* Turned here, not with the Marker's rotation prop, which Apple Maps ignores. */}
+            <Image
+              source={require('../../assets/images/scooter-top.png')}
+              style={{ width: 48, height: 48, transform: [{ rotate: `${driverHeading || 0}deg` }] }}
+              onLoad={() => setTrackMarkerChanges(true)}
+              fadeDuration={0}
+            />
           </Marker>
         )}
       </MapView>
