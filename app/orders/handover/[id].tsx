@@ -44,9 +44,11 @@ export default function HandoverScreen() {
   const isCash = order?.paymentType === "cash";
   const isPaid = order?.paymentStatus === "completed" || order?.paymentStatus === "paid";
   const collectCash = Boolean(isCash && !isPaid);
-  const extra = isPaid && !collectCash ? (order?.extraToCollect ?? 0) : 0;
+  // A paid order that was changed to cost more: the difference can be taken in cash or by QR.
+  const extra = isPaid && !collectCash && !paidByQr ? (order?.extraToCollect ?? 0) : 0;
+  const due = extra || (order?.totalAmount ?? 0);
   const amount = order?.totalAmount ?? 0;
-  const stage: Stage = chosenStage ?? (collectCash ? "method" : "confirm");
+  const stage: Stage = chosenStage ?? (collectCash || extra ? "method" : "confirm");
   const cashSelected = collectCash && stage === "confirm" && !paidByQr;
   const canDeliver = cashSelected || isPaid || paidByQr;
 
@@ -106,7 +108,7 @@ export default function HandoverScreen() {
   }
 
   const title = stage === "method" ? t("handover.howPaying") : stage === "qr" ? t("handover.scanToPay") : t("handover.confirmDelivery");
-  const back = collectCash && (stage === "qr" || cashSelected) ? () => setStage("method") : true;
+  const back = (collectCash && (stage === "qr" || cashSelected)) || (extra > 0 && stage !== "method") ? () => setStage("method") : true;
 
   return (
     <Screen
@@ -130,7 +132,8 @@ export default function HandoverScreen() {
         <>
           <View className="bg-brand-soft rounded-3xl p-5 items-center">
             <Text className="text-sm font-semibold text-ink-soft">{t("handover.amountToCollect")}</Text>
-            <Text className="text-4xl font-extrabold text-ink mt-1">{rupees(amount)}</Text>
+            <Text className="text-4xl font-extrabold text-ink mt-1">{rupees(due)}</Text>
+            {extra > 0 ? <Text className="text-sm text-ink-soft mt-1 text-center">{t("handover.orderChanged")}</Text> : null}
           </View>
           <View className="flex-row gap-3">
             <Choice icon="cash-outline" title={t("handover.cash")} subtitle={t("handover.cashHint")} selected={false} onPress={() => setStage("confirm")} />
@@ -142,7 +145,7 @@ export default function HandoverScreen() {
       {stage === "qr" && (
         <UPIQRCodeView
           orderId={String(id)}
-          totalAmount={amount}
+          totalAmount={due}
           onPaymentConfirmed={() => {
             void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
             setPaidByQr(true);

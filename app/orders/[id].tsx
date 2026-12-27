@@ -175,7 +175,8 @@ export default function OrderScreen() {
   const toCustomer = phase === "to_customer" || phase === "at_customer";
   const isCash = order.paymentType === "cash";
   const isPaid = paidNow || order.paymentStatus === "completed" || order.paymentStatus === "paid";
-  const collectAmount = isCash && !isPaid ? order.totalAmount : 0;
+  // Unpaid cash order, or the extra on a paid order that was changed to cost more.
+  const collectAmount = isCash && !isPaid ? order.totalAmount : (order.extraToCollect ?? 0);
 
   const place = toCustomer
     ? {
@@ -420,7 +421,7 @@ export default function OrderScreen() {
                 <Text className="text-sm font-semibold text-ink">{t("order.collectCash")}</Text>
                 <Text className="text-3xl font-extrabold text-ink">{rupees(collectAmount)}</Text>
               </View>
-              <Pill label={t("order.cod")} tone="neutral" />
+              {isPaid ? null : <Pill label={t("order.cod")} tone="neutral" />}
             </View>
           ) : (
             <Banner tone="success" icon="card" title={t("order.paidOnline")} body={t("order.dontCollect")} />

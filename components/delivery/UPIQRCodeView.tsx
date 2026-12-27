@@ -59,18 +59,23 @@ export default function UPIQRCodeView({
   // Listen for webhook-triggered payment-confirmed socket event so the QR
   // screen reacts instantly (parallel to polling as fallback).
   useEffect(() => {
-    const handler = (data: { orderId: string; paymentStatus: string }) => {
-      if (data.orderId !== orderId) return;
+    // An order paid earlier keeps its old "confirmed" event, so ask the server before believing one.
+    const confirm = async () => {
+      try {
+        const result = await paymentService.checkPaymentStatus(orderId);
+        if (!result.paid) return;
+      } catch {
+        return; // polling will pick it up
+      }
       stopPolling();
       setPhase("paid");
       setTimeout(onPaymentConfirmed, 800);
     };
+    const handler = (data: { orderId: string; paymentStatus: string }) => {
+      if (data.orderId === orderId) void confirm();
+    };
     socketService.on("payment-confirmed", handler);
-    const unsubscribeFirebase = subscribeToOrderPayment(orderId, () => {
-      stopPolling();
-      setPhase("paid");
-      setTimeout(onPaymentConfirmed, 800);
-    });
+    const unsubscribeFirebase = subscribeToOrderPayment(orderId, () => void confirm());
     return () => {
       socketService.off("payment-confirmed", handler);
       unsubscribeFirebase();
