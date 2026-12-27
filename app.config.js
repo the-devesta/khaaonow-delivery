@@ -79,7 +79,7 @@ module.exports = {
   expo: {
     name: "Rider",
     slug: "khaaonow-delivery",
-    version: "2.0.0",
+    version: "2.0.1",
     orientation: "portrait",
     icon: "./assets/images/rider-icon.png",
     scheme: "khaaonowdelivery",
@@ -110,7 +110,7 @@ module.exports = {
       supportsTablet: false,
       requireFullScreen: true,
       bundleIdentifier: "com.khaaonow.delivery",
-      buildNumber: "2026122402",
+      buildNumber: "2026122701",
       config: {
         googleMapsApiKey: GOOGLE_MAPS_IOS_API_KEY,
       },
@@ -141,7 +141,7 @@ module.exports = {
     android: {
       package: "com.khaaonow.delivery",
       softwareKeyboardLayoutMode: "resize",
-      versionCode: 2026122402,
+      versionCode: 2026122701,
       config: {
         googleMaps: {
           apiKey: GOOGLE_MAPS_ANDROID_API_KEY,
